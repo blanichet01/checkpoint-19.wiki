@@ -45,23 +45,18 @@ Aplicación donde necesito autenticación y para tener acceso a varias paginas d
 `function withAuthentication(WrappedComponent) {`
 
   `return class extends React.Component {`
-
     `componentDidMount() {`
 
       `if (!this.props.isAuthenticated) {`
 
         `this.props.history.push('/login')`
-
       `}`
     `}`
-
     `render() {`
-
       `return <WrappedComponent {...this.props} />`
     `}`
   `}`
 `}`
-
 `const AuthenticatedComponent = withAuthentication(MyComponent)`
 
 
