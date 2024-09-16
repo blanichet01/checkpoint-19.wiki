@@ -43,21 +43,32 @@ HOC (Higher Order Component) componente de orden superior, es una tecnica que si
 Aplicación donde necesito autenticación y para tener acceso a varias paginas de la aplicación se debe estar autenticado, se podria crear un HOC para la autenticación y luego utilizar en los diferentes componentes que necesite reutilizando la logica.
 
 `function withAuthentication(WrappedComponent) {`
-
-  `return class extends React.Component {`
-    `componentDidMount() {`
-
-      `if (!this.props.isAuthenticated) {`
-
-        `this.props.history.push('/login')`
-      `}`
-    `}`
-    `render() {`
-      `return <WrappedComponent {...this.props} />`
-    `}`
+ 
+ `return class extends React.Component {`
+   
+ `componentDidMount() {`
+     
+ `if (!this.props.isAuthenticated) {`
+      
+  `this.props.history.push('/login');`
+    
   `}`
+   
+ `}`
+   
+ `render() {`
+    
+  `return <WrappedComponent {...this.props} />`
+  
+  `}`
+ 
+ `}`
+
 `}`
-`const AuthenticatedComponent = withAuthentication(MyComponent)`
+
+`const AuthenticatedComponent = withAuthentication(MyComponent);`
+
+
 
 
 
